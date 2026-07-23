@@ -1,0 +1,24 @@
+[build]
+  # 站点根目录即项目根（index.html 必须在仓库根目录，与本文件同级）
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 让前端可用简洁路径 /api/chat 调用云函数
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
+# 兜底：任何未知路径都回首页（单页应用，避免刷新/子路径 404）
+# 说明：真实存在的文件(index.html、defaults.js)和 /.netlify/functions/* 会优先返回，
+# 该规则只在“找不到文件”时才生效。
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
